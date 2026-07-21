@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "Taj Mahal",
+    "location": "Agra, Uttar Pradesh",
+    "category": "Historical",
+    "price": 5000,
+    "rating": "⭐⭐⭐⭐⭐",
+    "days": "2 Days / 1 Night",
+    "description": "The Taj Mahal is one of the Seven Wonders of the World and a symbol of love built by Emperor Shah Jahan.",
+    "image": "/images/Tajmahal.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Goa",
+    "location": "Goa",
+    "category": "Beach",
+    "price": 8000,
+    "rating": "⭐⭐⭐⭐",
+    "days": "3 Days / 2 Nights",
+    "description": "Goa is famous for beaches, nightlife and Portuguese culture.",
+    "image": "/images/Goa.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Kerala",
+    "location": "Kerala",
+    "category": "Nature",
+    "price": 7000,
+    "rating": "⭐⭐⭐⭐⭐",
+    "days": "4 Days / 3 Nights",
+    "description": "Kerala is famous for backwaters, houseboats and greenery.",
+    "image": "/images/Kerala.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Ooty",
+    "location": "Tamil Nadu",
+    "category": "Hill Station",
+    "price": 6000,
+    "rating": "⭐⭐⭐⭐",
+    "days": "2 Days / 1 Night",
+    "description": "Ooty is a beautiful hill station with tea gardens.",
+    "image": "/images/Ooty.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Hampi",
+    "location": "Karnataka",
+    "category": "Historical",
+    "price": 4500,
+    "rating": "⭐⭐⭐⭐",
+    "days": "2 Days / 1 Night",
+    "description": "Hampi is famous for ancient temples and monuments.",
+    "image": "/images/Hampi.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Araku Valley",
+    "location": "Andhra Pradesh",
+    "category": "Nature",
+    "price": 4000,
+    "rating": "⭐⭐⭐⭐",
+    "days": "2 Days / 1 Night",
+    "description": "Araku Valley is famous for coffee plantations and waterfalls.",
+    "image": "/images/Araku.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Mysore Palace",
+    "location": "Mysore, Karnataka",
+    "category": "Historical",
+    "price": 5500,
+    "rating": "⭐⭐⭐⭐⭐",
+    "days": "2 Days / 1 Night",
+    "description": "Mysore Palace is one of India's most magnificent royal palaces.",
+    "image": "/images/Mysore.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Andaman Islands",
+    "location": "Andaman & Nicobar Islands",
+    "category": "Island",
+    "price": 15000,
+    "rating": "⭐⭐⭐⭐⭐",
+    "days": "5 Days / 4 Nights",
+    "description": "The Andaman Islands are known for crystal-clear blue waters and white sandy beaches.",
+    "image": "/images/Andaman.jpg"
+  }
+]

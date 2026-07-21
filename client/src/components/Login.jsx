@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
@@ -8,82 +8,58 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  useEffect(() => {
+    const loggedIn = localStorage.getItem("isLoggedIn");
+
+    if (loggedIn === "true") {
+      navigate("/home");
+    }
+  }, [navigate]);
+
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // Change these credentials if you want
-    const validEmail = "admin@gmail.com";
-    const validPassword = "admin123";
+    if (email === "" || password === "") {
+      alert("Please enter email and password");
+      return;
+    }
 
-    if (email === validEmail && password === validPassword) {
-      alert("Login Successful!");
+    if (
+      email === "admin@gmail.com" &&
+      password === "Admin@123"
+    ) {
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("email", email);
+
+      alert("Login Successful");
+
       navigate("/home");
     } else {
       alert("Invalid Email or Password");
     }
   };
 
-  const handleClear = () => {
-    setEmail("");
-    setPassword("");
-  };
-
   return (
     <div className="login-container">
-      <div className="login-box">
+      <form onSubmit={handleLogin}>
+        <h2>Tourist Guide Portal</h2>
 
-        <h1>🌍 Tourist Guide Portal</h1>
-        <h2>Login</h2>
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-        <form onSubmit={handleLogin}>
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-
-          <button type="submit">
-            Login
-          </button>
-
-          <button
-            type="button"
-            onClick={handleClear}
-          >
-            Clear
-          </button>
-
-        </form>
-
-        <p
-          className="link"
-          onClick={() => navigate("/forgot-password")}
-        >
-          Forgot Password?
-        </p>
-
-        <p>
-          Don't have an account?{" "}
-          <span
-            className="link"
-            onClick={() => navigate("/register")}
-          >
-            Register
-          </span>
-        </p>
-
-      </div>
+        <button type="submit">Login</button>
+      </form>
     </div>
   );
 }

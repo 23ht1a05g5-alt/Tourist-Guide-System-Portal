@@ -2,58 +2,45 @@ import { useState } from "react";
 import "./Booking.css";
 
 function Booking() {
-  const [booking, setBooking] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    place: "Goa",
-    date: "",
-    travelers: 1,
-    hotel: "Budget",
-    transport: "Bus",
-  });
+  const [touristName, setTouristName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [destination, setDestination] = useState("Goa");
+  const [date, setDate] = useState("");
+  const [persons, setPersons] = useState(1);
+  const [budget, setBudget] = useState("Budget");
+  const [transport, setTransport] = useState("Bus");
 
   const prices = {
     Goa: 5000,
-    Kerala: 6000,
-    "Taj Mahal": 4000,
-    Ooty: 5500,
+    Kerala: 7000,
     Hampi: 4500,
-    "Araku Valley": 3500,
+    Ooty: 6000,
+    Mysore: 5500,
+    "Araku Valley": 5000,
+    "Andaman Islands": 15000,
+    "Taj Mahal": 8000,
   };
 
-  const totalPrice =
-    prices[booking.place] * Number(booking.travelers);
-
-  const handleChange = (e) => {
-    setBooking({
-      ...booking,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const totalPrice = prices[destination] * persons;
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    alert(
-      `🎉 Booking Confirmed!\n\nDestination: ${booking.place}\nTotal Amount: ₹${totalPrice}`
-    );
+    alert("Booking Successful!");
 
-    setBooking({
-      name: "",
-      email: "",
-      phone: "",
-      place: "Goa",
-      date: "",
-      travelers: 1,
-      hotel: "Budget",
-      transport: "Bus",
-    });
+    setTouristName("");
+    setEmail("");
+    setPhone("");
+    setDestination("Goa");
+    setDate("");
+    setPersons(1);
+    setBudget("Budget");
+    setTransport("Bus");
   };
 
   return (
     <div className="booking-container">
-
       <div className="booking-card">
 
         <h1>🌍 Tourist Guide Portal</h1>
@@ -64,64 +51,59 @@ function Booking() {
 
           <input
             type="text"
-            name="name"
             placeholder="Tourist Name"
-            value={booking.name}
-            onChange={handleChange}
+            value={touristName}
+            onChange={(e) => setTouristName(e.target.value)}
             required
           />
 
           <input
             type="email"
-            name="email"
             placeholder="Email"
-            value={booking.email}
-            onChange={handleChange}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
 
           <input
             type="tel"
-            name="phone"
             placeholder="Phone Number"
-            value={booking.phone}
-            onChange={handleChange}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
             required
           />
 
           <select
-            name="place"
-            value={booking.place}
-            onChange={handleChange}
+            value={destination}
+            onChange={(e) => setDestination(e.target.value)}
           >
             <option>Goa</option>
             <option>Kerala</option>
-            <option>Taj Mahal</option>
-            <option>Ooty</option>
             <option>Hampi</option>
+            <option>Ooty</option>
+            <option>Mysore</option>
             <option>Araku Valley</option>
+            <option>Andaman Islands</option>
+            <option>Taj Mahal</option>
           </select>
 
           <input
             type="date"
-            name="date"
-            value={booking.date}
-            onChange={handleChange}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
             required
           />
 
           <input
             type="number"
-            name="travelers"
             min="1"
-            value={booking.travelers}
-            onChange={handleChange}
+            value={persons}
+            onChange={(e) => setPersons(Number(e.target.value))}
           />
 
           <select
-            name="hotel"
-            value={booking.hotel}
-            onChange={handleChange}
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
           >
             <option>Budget</option>
             <option>Standard</option>
@@ -129,9 +111,8 @@ function Booking() {
           </select>
 
           <select
-            name="transport"
-            value={booking.transport}
-            onChange={handleChange}
+            value={transport}
+            onChange={(e) => setTransport(e.target.value)}
           >
             <option>Bus</option>
             <option>Train</option>
@@ -143,25 +124,13 @@ function Booking() {
             <h2>₹ {totalPrice}</h2>
           </div>
 
-          <div className="buttons">
-
-            <button type="submit">
-              Confirm Booking
-            </button>
-
-            <button
-              type="reset"
-              className="reset-btn"
-            >
-              Reset
-            </button>
-
-          </div>
+          <button type="submit">
+            Confirm Booking
+          </button>
 
         </form>
 
       </div>
-
     </div>
   );
 }
