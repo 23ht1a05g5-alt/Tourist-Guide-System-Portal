@@ -1,11 +1,19 @@
-const API_URL = "http://localhost:5000";
+import axios from "axios";
 
-export const fetchPlaces = async () => {
-  const response = await fetch(`${API_URL}/places`);
+const API = axios.create({
+  baseURL: "http://localhost:5000/api",
+});
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch places");
-  }
-
-  return response.json();
+export const getPlaces = () => {
+  return API.get("/places");
 };
+
+export const addPlace = (placeData) => {
+  return API.post("/places", placeData);
+};
+
+export const deletePlace = (id) => {
+  return API.delete(`/places/${id}`);
+};
+
+export default API;

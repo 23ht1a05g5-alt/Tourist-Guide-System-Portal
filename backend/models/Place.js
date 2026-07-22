@@ -1,62 +1,39 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const placeSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, "Place name is required"],
-      unique: true,
-      trim: true,
-      minlength: [3, "Place name must be at least 3 characters"],
-      maxlength: [50, "Place name cannot exceed 50 characters"],
+      required: true,
     },
 
     location: {
       type: String,
-      required: [true, "Location is required"],
-      trim: true,
-      minlength: [3, "Location must be at least 3 characters"],
-      maxlength: [50, "Location cannot exceed 50 characters"],
-    },
-
-    price: {
-      type: Number,
-      required: [true, "Price is required"],
-      min: [100, "Price must be at least ₹100"],
-      max: [100000, "Price cannot exceed ₹100000"],
+      required: true,
     },
 
     description: {
       type: String,
-      required: [true, "Description is required"],
-      minlength: [10, "Description must be at least 10 characters"],
-      maxlength: [500, "Description cannot exceed 500 characters"],
+      required: true,
     },
 
     image: {
       type: String,
-      required: [true, "Image URL is required"],
+      default: "",
     },
 
     category: {
       type: String,
-      enum: {
-        values: ["Hill Station", "Beach", "Historical", "Adventure"],
-        message: "Category must be Hill Station, Beach, Historical, or Adventure",
-      },
-      default: "Historical",
-    },
-
-    isDeleted: {
-      type: Boolean,
-      default: false,
+      default: "Tourist Place",
     },
   },
+
   {
     timestamps: true,
   }
 );
 
-const Place = mongoose.model("Place", placeSchema);
-
-export default Place;
+module.exports = mongoose.model(
+  "Place",
+  placeSchema
+);

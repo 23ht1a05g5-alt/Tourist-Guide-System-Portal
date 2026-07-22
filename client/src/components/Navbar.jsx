@@ -1,42 +1,22 @@
-import { NavLink, useNavigate } from "react-router-dom";
-import "./Navbar.css";
-
 function Navbar() {
-
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-
-    localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("email");
-
-    alert("Logged Out Successfully");
-
-    navigate("/");
-  };
-
   return (
     <nav className="navbar">
 
-      <h2>Tourist Guide</h2>
+      <h2 className="logo">
+        Tourist Guide
+      </h2>
 
-      <div className="nav-links">
+      <ul className="nav-links">
 
-        <NavLink to="/home">Home</NavLink>
+        <li>Home</li>
 
-        <NavLink to="/places">Places</NavLink>
+        <li>Places</li>
 
-        <NavLink to="/gallery">Gallery</NavLink>
+        <li>Gallery</li>
 
-        <NavLink to="/contact">Contact</NavLink>
+        <li>Contact</li>
 
-        <NavLink to="/dashboard">Dashboard</NavLink>
-
-        <button onClick={handleLogout}>
-          Logout
-        </button>
-
-      </div>
+      </ul>
 
     </nav>
   );
